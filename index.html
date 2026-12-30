@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نظام تقييم أرقام المركبات</title>
+<style>
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:#e8e8e8;
+    font-family:Arial, Tahoma, sans-serif;
+    color:#222;
+  }
+  #header{
+    background:#1f4e79;
+    color:white;
+    text-align:center;
+    padding:25px 10px;
+  }
+  #header h1{margin:0; font-size:28px;}
+  #header p{margin:8px 0 0; font-size:15px;}
+  #container{
+    width:92%;
+    max-width:700px;
+    margin:25px auto;
+    background:white;
+    border:1px solid #bbb;
+    padding:20px;
+  }
+  h2{
+    color:#1f4e79;
+    border-bottom:2px solid #1f4e79;
+    padding-bottom:5px;
+    font-size:20px;
+  }
+  label{font-weight:bold; display:block; margin-top:15px;}
+  input{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    font-size:18px;
+    border:1px solid #999;
+    box-sizing:border-box;
+    text-align:center;
+  }
+  button{
+    width:100%;
+    margin-top:18px;
+    padding:12px;
+    background:#1f4e79;
+    color:white;
+    border:none;
+    font-size:17px;
+    cursor:pointer;
+  }
+  button:hover{background:#2e75b6;}
+  /* لوحة السيارة */
+  #plate{
+    margin:20px auto 5px;
+    max-width:480px;
+    background:#f7c500;
+    border:3px solid black;
+    border-radius:8px;
+    direction:ltr;
+  }
+  #plate table{width:100%; border-collapse:collapse;}
+  #plate td{
+    text-align:center;
+    padding:14px 5px;
+    font-weight:bold;
+    border-left:2px solid black;
+  }
+  #plate td:first-child{border-left:none;}
+  #plateNumber{font-size:38px; letter-spacing:3px; width:55%;}
+  #plateCode{font-size:28px; width:20%;}
+  #plateOman{font-size:24px; width:25%;}
+  #error{color:red; text-align:center; min-height:20px;}
+  #result{display:none; margin-top:20px;}
+  table.data{width:100%; border-collapse:collapse; margin-top:10px;}
+  table.data th, table.data td{
+    border:1px solid #999;
+    padding:9px;
+    text-align:center;
+  }
+  table.data th{background:#d9e2f3;}
+  #price{font-size:22px; font-weight:bold; color:green;}
+  .note{font-size:13px; color:#555;}
+  #footer{
+    text-align:center;
+    color:#555;
+    font-size:13px;
+    padding:15px;
+  }
+</style>
+</head>
+<body>
+
+<div id="header">
+  <h1>نظام تقييم أرقام المركبات</h1>
+  <p>Vehicle Number Evaluation System</p>
+  <p>مشروع كلية - 2022</p>
+</div>
+
+<div id="container">
+
+  <p>
+    هذا المشروع يقوم بتقييم سعر رقم المركبة في سلطنة عمان حسب فئة الرقم
+    (أحادي - ثنائي - ثلاثي - رباعي - خماسي). كلما كان الرقم أصغر أو كانت
+    أرقامه متشابهة ومتكررة زاد سعره.
+  </p>
+  <p><b>إعداد:</b> خليفة الراجحي ومختار البلوشي</p>
+
+  <h2>تقييم الرقم</h2>
+
+  <div id="plate">
+    <table>
+      <tr>
+        <td id="plateNumber">777</td>
+        <td id="plateCode">أ</td>
+        <td id="plateOman">عُمان</td>
+      </tr>
+    </table>
+  </div>
+
+  <label for="number">رقم المركبة:</label>
+  <input type="text" id="number" value="777" maxlength="5" inputmode="numeric" placeholder="مثال: 777">
+
+  <label for="code">الرمز:</label>
+  <input type="text" id="code" value="أ" maxlength="3" placeholder="مثال: أ">
+
+  <p id="error"></p>
+
+  <button type="button" onclick="evaluateNumber()">احسب السعر</button>
+
+  <div id="result">
+    <h2>نتيجة التقييم</h2>
+    <table class="data">
+      <tr><th>الرقم</th><td id="rNumber"></td></tr>
+      <tr><th>الفئة</th><td id="rCategory"></td></tr>
+      <tr><th>نوع الرقم</th><td id="rType"></td></tr>
+      <tr><th>السعر التقديري</th><td id="price"></td></tr>
+    </table>
+    <p class="note">* السعر تقديري حسب قواعد المشروع، وليس سعراً رسمياً من السوق.</p>
+  </div>
+
+  <h2>فئات الأرقام</h2>
+  <table class="data">
+    <tr><th>الفئة</th><th>مثال</th><th>السعر الأساسي التقريبي</th></tr>
+    <tr><td>أحادي</td><td>7</td><td>20000 - 55000 ريال</td></tr>
+    <tr><td>ثنائي</td><td>77</td><td>3500 - 8500 ريال</td></tr>
+    <tr><td>ثلاثي</td><td>777</td><td>800 - 2400 ريال</td></tr>
+    <tr><td>رباعي</td><td>7777</td><td>150 - 700 ريال</td></tr>
+    <tr><td>خماسي</td><td>77777</td><td>30 - 220 ريال</td></tr>
+  </table>
+
+  <h2>عن المشروع</h2>
+  <p>
+    فكرة المشروع هي مساعدة المستخدم في معرفة السعر التقريبي لرقم المركبة
+    بدل الاعتماد على تقدير التجار فقط. يقوم البرنامج بقراءة الرقم، ثم يحدد
+    فئته، ويتحقق هل أرقامه متكررة أو متسلسلة أو متشابهة، وبعد ذلك يحسب
+    السعر التقديري.
+  </p>
+  <p>
+    تم تنفيذ المشروع الأصلي باستخدام لغة Python وقاعدة بيانات SQL لحفظ
+    الفئات والأسعار ونتائج التقييم. وهذه نسخة بسيطة من المشروع للعرض.
+  </p>
+
+  <h2>طريقة الحساب</h2>
+  <ul>
+    <li>الرقم الأحادي هو الأغلى لأنه الأندر.</li>
+    <li>كلما صغر الرقم داخل فئته زاد سعره.</li>
+    <li>الرقم المتكرر مثل 777 يزيد سعره عن الرقم العادي.</li>
+    <li>الرقم المتسلسل مثل 1234 له قيمة إضافية.</li>
+    <li>الرقم الذي ينتهي بأصفار مثل 1000 له قيمة إضافية.</li>
+  </ul>
+
+</div>
+
+<div id="footer">
+  نظام تقييم أرقام المركبات - خليفة الراجحي ومختار البلوشي - 2022
+</div>
+
+<script>
+// تحديث شكل اللوحة عند الكتابة
+document.getElementById("number").oninput = function(){
+  document.getElementById("plateNumber").innerHTML = this.value || "-";
+};
+document.getElementById("code").oninput = function(){
+  document.getElementById("plateCode").innerHTML = this.value || "-";
+};
+
+function evaluateNumber(){
+  var number = document.getElementById("number").value.trim();
+  var code = document.getElementById("code").value.trim();
+  var error = document.getElementById("error");
+
+  // التحقق من الرقم
+  if(number == "" || isNaN(number) || number.charAt(0) == "0"){
+    error.innerHTML = "من فضلك أدخل رقماً صحيحاً من 1 إلى 99999";
+    document.getElementById("result").style.display = "none";
+    return;
+  }
+  error.innerHTML = "";
+
+  var length = number.length;
+  var category = "";
+  var minPrice = 0;
+  var maxPrice = 0;
+
+  // تحديد الفئة والسعر الأساسي
+  if(length == 1){
+    category = "أحادي"; minPrice = 20000; maxPrice = 55000;
+  } else if(length == 2){
+    category = "ثنائي"; minPrice = 3500; maxPrice = 8500;
+  } else if(length == 3){
+    category = "ثلاثي"; minPrice = 800; maxPrice = 2400;
+  } else if(length == 4){
+    category = "رباعي"; minPrice = 150; maxPrice = 700;
+  } else {
+    category = "خماسي"; minPrice = 30; maxPrice = 220;
+  }
+
+  // كلما صغر الرقم اقترب من أعلى سعر في فئته
+  var smallest = Math.pow(10, length - 1);
+  var largest = Math.pow(10, length) - 1;
+  if(length == 1){ smallest = 1; largest = 9; }
+  var ratio = (largest - Number(number)) / (largest - smallest);
+  var price = minPrice + (ratio * (maxPrice - minPrice));
+
+  // التحقق من نوع الرقم
+  var type = "رقم عادي";
+  var repeated = true;
+  for(var i = 1; i < length; i++){
+    if(number.charAt(i) != number.charAt(0)){
+      repeated = false;
+    }
+  }
+
+  var sequence = true;
+  for(var j = 1; j < length; j++){
+    if(Number(number.charAt(j)) != Number(number.charAt(j - 1)) + 1){
+      sequence = false;
+    }
+  }
+
+  if(length > 1 && repeated){
+    type = "رقم متكرر";
+    price = price * 2;
+  } else if(length >= 3 && sequence){
+    type = "رقم متسلسل";
+    price = price * 1.5;
+  } else if(number.endsWith("000")){
+    type = "رقم ينتهي بثلاثة أصفار";
+    price = price * 1.5;
+  } else if(number.endsWith("00")){
+    type = "رقم ينتهي بصفرين";
+    price = price * 1.3;
+  } else if(length >= 2 && number.charAt(length-1) == number.charAt(length-2)){
+    type = "رقم ينتهي برقمين متشابهين";
+    price = price * 1.2;
+  }
+
+  // تقريب السعر
+  var low = Math.round(price * 0.85 / 5) * 5;
+  var high = Math.round(price * 1.15 / 5) * 5;
+
+  document.getElementById("rNumber").innerHTML = (code ? code + " " : "") + number;
+  document.getElementById("rCategory").innerHTML = category;
+  document.getElementById("rType").innerHTML = type;
+  document.getElementById("price").innerHTML =
+    low.toLocaleString("en-US") + " - " + high.toLocaleString("en-US") + " ريال عماني";
+  document.getElementById("result").style.display = "block";
+}
+</script>
+
+</body>
+</html>
