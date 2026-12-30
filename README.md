@@ -2,11 +2,26 @@
 
 College project by Khalifa Al Rajhi and Mukhtar Al Balushi (2022).
 
-The user enters an Oman vehicle plate number and the system estimates its price
-by category: أحادي، ثنائي، ثلاثي، رباعي، خماسي. Smaller numbers are worth
-more, and repeated or similar numbers get a higher estimate.
+## Live Demo
 
-Built with Python and SQL. Prices are educational estimates based on Oman
-plate market patterns, not an official valuation.
+https://khalifarajhi.github.io/vehicle-number-evaluation-system/
 
-Run: `python main.py`
+## Overview
+
+The user enters an Oman vehicle plate number, and the system estimates its price by category: single-digit, two-digit, three-digit, four-digit, and five-digit numbers. Smaller numbers are worth more, and repeated or similar digits receive a higher estimate.
+
+## Tech Stack
+
+- HTML (`index.html`) for the web interface
+- Python (`main.py`) for the evaluation logic
+- SQL (`database.sql`) for the database structure
+
+## How to Run
+
+```bash
+python main.py
+```
+
+## Disclaimer
+
+Prices are educational estimates based on Oman plate market patterns. They are not an official valuation.
